@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABCU Course Planner | Jared Reiman ePortfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="name"><a href="index.html">Jared Reiman</a></p>
+    <p class="sub">CS 499 Computer Science Capstone ePortfolio</p>
+    <nav><a href="index.html">Home</a><a href="code-review.html">Code Review</a><a href="software-design.html">Software Design</a><a href="algorithms.html" class="active">Algorithms</a><a href="databases.html">Databases</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="tag">Algorithms and Data Structures</p>
+<h1>ABCU Course Planner</h1>
+<section class="files">
+<div><h3>Original code</h3><ul><li><a href="https://github.com/jared-snhu/CS-499/blob/main/algorithms/original/CS-300_ProjectTwo.cpp">CS-300_ProjectTwo.cpp</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/algorithms/original/CS%20300%20ABCU_Advising_Program_Input.csv">Course data file (CSV)</a></li></ul></div>
+<div><h3>Enhanced code</h3><ul><li><a href="https://github.com/jared-snhu/CS-499/blob/main/algorithms/enhanced/CS-300_ProjectTwo.cpp">CS-300_ProjectTwo.cpp</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/algorithms/enhanced/Benchmark.cpp">Benchmark.cpp</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/algorithms/enhanced/CS%20300%20ABCU_Advising_Program_Input.csv">Course data file (CSV)</a></li></ul></div>
+</section>
+<h2 class="narr">Narrative</h2>
+<h3>Artifact Description</h3>
+<p>The artifact for this enhancement is the ABCU Course Planner, a C++ program I built in Visual Studio for CS 300: Data Structures and Algorithms in August 2025. It helps academic advisors by reading a file of computer science courses and their prerequisites, storing them in a binary search tree, printing all courses in order, and looking up a single course with its prerequisites.</p>
+<h3>Justification</h3>
+<p>I chose this artifact because its main job depends on choosing and using the right data structure. In CS 300, my own runtime analysis noted that a binary search tree can become unbalanced. During my code review, I found that the tree&#x27;s shape depended on the order of the file. If the courses were already sorted, every course would be added to the same side, and searching would become O(n) instead of O(log n). The review also found a bug in the menu, missing prerequisite titles, and unsafe file parsing. I improved the artifact by:</p>
+<ul>
+  <li>Building a balanced tree by loading the courses into a vector, sorting them (O(n log n)), and recursively making the middle course the root of each side (O(n)), so search is always O(log n)</li>
+  <li>Timing the original and balanced trees with a benchmark program, as my instructor suggested</li>
+  <li>Rewriting file loading to report bad lines and using an unordered_set to block duplicate courses in O(1) time, so a damaged or tampered file can’t crash the program or quietly overwrite course data</li>
+  <li>Checking that every prerequisite exists and printing each prerequisite&#x27;s title</li>
+  <li>Fixing the menu bug, splitting main() into smaller functions, and adding a file header</li>
+</ul>
+<p>Figure 1 shows one of the benchmark runs. I ran it three times in Release mode on my own computer (Intel Core i5-11600KF at 3.9 GHz, 64 GB of RAM, Windows 11 Home, Visual Studio 2022) and averaged the results, which stayed consistent across runs. With 10,000 sorted courses, the original tree was 10,000 levels tall and took an average of 307 ms to search every course, while the balanced tree was only 14 levels tall and took about 1.1 ms. With random order, both trees loaded in about 2 ms, so the extra sorting step was too small to measure. The real trade-off is that the tree only stays balanced because it is rebuilt from the file each time it loads. If courses were later added one at a time, it could become unbalanced again and would need to be rebuilt or replaced with a self-balancing tree. Figure 2 shows the enhanced program loading the courses into a tree of height 4 and printing prerequisite titles.</p>
+<figure><img src="images/alg-1.png" alt="Figure 1. Benchmark comparing the original and balanced trees."><figcaption>Figure 1. Benchmark comparing the original and balanced trees.</figcaption></figure>
+<figure><img src="images/alg-2.png" alt="Figure 2. The enhanced course planner."><figcaption>Figure 2. The enhanced course planner.</figcaption></figure>
+<h3>Course Outcomes</h3>
+<p>I met the outcome I planned for this enhancement in Module One, Outcome 3, by designing a more efficient solution, analyzing its time complexity, and managing the trade-off between loading cost and search speed with benchmark data. It also supports Outcome 2 through presenting those results clearly and Outcome 5 by validating the input file so bad or duplicate data is caught instead of trusted. I don’t feel any planned outcomes were left unmet, though Outcome 1 is covered more by my code review and database enhancement than by this one.</p>
+<h3>Reflection</h3>
+<p>I learned that a faster structure is not always free. The balanced tree depends on being rebuilt from the file, and explaining that trade-off was just as important as the speed-up. One challenge came up while building the benchmark. With 10,000 sorted courses, my original recursive insert would go 10,000 calls deep and could crash, so the benchmark uses loops for the original tree instead. I also found a bug where a failed file load still let the user print an empty course list, which I fixed by tracking whether a file had loaded successfully. My instructor’s feedback helped me improve the artifact further. I explained that O(log n) depends on rebuilding the tree, documented the computer used for the benchmark and repeated the runs, and connected the input validation to the specific risks it prevents.</p>
+<p class="dl"><a href="narratives/Algorithms_Narrative_-_Jared_Reiman.docx">Download the narrative (Word)</a></p>
+
+</main>
+<footer><div class="wrap">Jared Reiman &middot; Southern New Hampshire University &middot; CS 499 Computer Science Capstone</div></footer>
+</body>
+</html>

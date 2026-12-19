@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarehouseTrack | Jared Reiman ePortfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="name"><a href="index.html">Jared Reiman</a></p>
+    <p class="sub">CS 499 Computer Science Capstone ePortfolio</p>
+    <nav><a href="index.html">Home</a><a href="code-review.html">Code Review</a><a href="software-design.html" class="active">Software Design</a><a href="algorithms.html">Algorithms</a><a href="databases.html">Databases</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="tag">Software Design and Engineering</p>
+<h1>WarehouseTrack</h1>
+<section class="files">
+<div><h3>Original code</h3><ul><li><a href="https://github.com/jared-snhu/CS-499/tree/main/software-design/original/src">Source code (src folder)</a></li></ul></div>
+<div><h3>Enhanced code</h3><ul><li><a href="https://github.com/jared-snhu/CS-499/tree/main/software-design/enhanced/src">Source code (src folder)</a></li></ul></div>
+</section>
+<p class="note">Open <strong>src/main/java</strong> for the app code and <strong>src/test/java</strong> for the JUnit tests.</p>
+<h2 class="narr">Narrative</h2>
+<h3>Artifact Description</h3>
+<p>The artifact for this enhancement is WarehouseTrack, an Android inventory app I built in Java using Android Studio for CS 360: Mobile Architecture and Programming. Users can log in, view and search a list of inventory items, add, edit, and delete items, change quantities, and get a text alert when an item runs out. The data is stored in a local SQLite database.</p>
+<h3>Justification</h3>
+<p>I chose WarehouseTrack because it is my most complete application, with multiple screens, a database, user accounts, and Android permissions. It also had obvious problems to fix, such as plain-text passwords, a crash when entering a very large quantity, no delete confirmation, unclosed database cursors, and app rules mixed into the screen code. I improved the artifact by:</p>
+<ul>
+  <li>Hashing passwords with PBKDF2 and a unique salt for each user</li>
+  <li>Validating all input, blocking duplicate items, and confirming before deletes</li>
+  <li>Adding a search bar and the ability to edit an item&#x27;s name</li>
+  <li>Moving logic into PasswordHasher, InputValidator, and SmsNotifier classes, closing cursors, and adding file headers</li>
+  <li>Replacing the default example tests with 20 JUnit tests</li>
+</ul>
+<figure><img src="images/sd-1.png" alt="The users table stores a unique salt and a password hash for each account instead of a plain-text password."><figcaption>The users table stores a unique salt and a password hash for each account instead of a plain-text password.</figcaption></figure>
+<figure><img src="images/sd-2.png" alt="JUnit tests passing for the InputValidator and PasswordHasher classes."><figcaption>JUnit tests passing for the InputValidator and PasswordHasher classes.</figcaption></figure>
+<h3>Course Outcomes</h3>
+<p>I met the outcomes I planned in Module One: Outcome 4 through organized classes and JUnit testing, Outcome 5 through salted password hashing and input validation, and Outcome 2 through clear documentation. I don’t feel any planned outcomes were left unmet, though Outcome 3 is covered more by my course planner enhancement than by this one.</p>
+<h3>Reflection</h3>
+<p>This enhancement taught me how passwords should be stored securely. I originally planned to use SHA-256 from CS 305, but per my instructor’s feedback, I switched to PBKDF2. When I tested it, two accounts with the same password ended up with different hashes, which showed how the salt protects each password. My main challenge was a hidden bug. Android Studio flagged that the Add Item screen was looking for an error message box that did not exist in its layout, which meant the original app would have crashed whenever a field was left empty. I fixed it by adding the missing error message. Testing after each change helped me catch problems like this early.</p>
+<p class="dl"><a href="narratives/Software_Design_Narrative_-_Jared_Reiman.docx">Download the narrative (Word)</a></p>
+
+</main>
+<footer><div class="wrap">Jared Reiman &middot; Southern New Hampshire University &middot; CS 499 Computer Science Capstone</div></footer>
+</body>
+</html>

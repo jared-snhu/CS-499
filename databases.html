@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grazioso Salvare Animal Rescue Dashboard | Jared Reiman ePortfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="name"><a href="index.html">Jared Reiman</a></p>
+    <p class="sub">CS 499 Computer Science Capstone ePortfolio</p>
+    <nav><a href="index.html">Home</a><a href="code-review.html">Code Review</a><a href="software-design.html">Software Design</a><a href="algorithms.html">Algorithms</a><a href="databases.html" class="active">Databases</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="tag">Databases</p>
+<h1>Grazioso Salvare Animal Rescue Dashboard</h1>
+<section class="files">
+<div><h3>Original code</h3><ul><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/original/CRUD_Python_Module.py">CRUD_Python_Module.py</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/original/ProjectTwoDashboard.ipynb">ProjectTwoDashboard.ipynb</a></li></ul></div>
+<div><h3>Enhanced code</h3><ul><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/enhanced/README.md">Setup instructions (README)</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/enhanced/CRUD_Python_Module.py">CRUD_Python_Module.py</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/enhanced/dashboard.py">dashboard.py</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/enhanced/setup_database.py">setup_database.py</a></li><li><a href="https://github.com/jared-snhu/CS-499/blob/main/databases/enhanced/test_crud.py">test_crud.py</a></li></ul></div>
+</section>
+<h2 class="narr">Narrative</h2>
+<h3>Artifact Description</h3>
+<p>The artifact for this enhancement is the Grazioso Salvare Animal Rescue Dashboard, which I built in Python for CS 340: Client/Server Development in April 2026. It uses a CRUD module (the AnimalShelter class) to connect to a MongoDB database of about 10,000 animal shelter records from Austin, Texas, and a Dash dashboard that filters dogs by rescue type and shows them in a table, a pie chart, and a map. In CS 340, the project ran in Codio, where the database login was not enforced. For this enhancement, I set it up on my own computer with MongoDB and MongoDB Compass and turned authentication on.</p>
+<h3>Justification</h3>
+<p>I chose this artifact because the database side had some problems. The database password was typed into the dashboard code, everyone shared one account, the delete method could remove every record if it was given an empty query, and a bug made the module ignore the collection name it was given. While loading the data, I also found 138 animal IDs that appear more than once and one record with a negative age. The main improvements were:</p>
+<ul>
+  <li>Adding validation rules so MongoDB rejects bad data, like a negative age</li>
+  <li>Adding indexes so the rescue filters run faster, plus a unique record number for each animal</li>
+  <li>Creating admin, staff, and viewer accounts with a custom animalEditor role, so each person logs in with their own account and no password is in the code</li>
+  <li>Making update and delete work on one record by its unique record number, and only allowing known fields and safe operators</li>
+  <li>Adding a staff-only Manage Records page to add, edit, and delete animals, and having the database count the breeds for the pie chart instead of Python</li>
+</ul>
+<figure><img src="images/db-1.png" alt="Indexes on the animals collection in MongoDB Compass."><figcaption>Indexes on the animals collection in MongoDB Compass.</figcaption></figure>
+<figure><img src="images/db-2.png" alt="MongoDB blocks a delete from the viewer account."><figcaption>MongoDB blocks a delete from the viewer account.</figcaption></figure>
+<figure><img src="images/db-3.png" alt="All 15 CRUD module tests passing."><figcaption>All 15 CRUD module tests passing.</figcaption></figure>
+<h3>Course Outcomes</h3>
+<p>I met the outcomes I planned in Module One. Outcome 5 was the main one. I took the password out of the code, gave each user their own account and role, made deletes remove only one record at a time, and blocked unsafe queries. I tested each of these to make sure they worked. For Outcome 4, I used MongoDB tools like validation rules, indexes, and aggregation. For Outcome 1, the Manage Records page lets staff who aren&#x27;t programmers keep the data up to date themselves. I also added a few things after my instructor’s feedback, like role-based access, safe deletes, and validation rules. I don’t feel any planned outcomes were left unmet, though Outcome 3 is covered more by my course planner enhancement than by this one.</p>
+<h3>Reflection</h3>
+<p>I learned that the database needs to protect itself, not just the app. Hiding the Manage Records page from viewers is not enough, because someone with the viewer password could still connect another way, like through Compass. With roles set up, MongoDB blocks them no matter how they connect. I also learned not to trust the data without checking it. Some animal IDs show up more than once, so deleting by animal ID could remove the wrong animal. That is why I used the record number instead, since every record has its own number. The hardest part was setting up MongoDB on my own computer, because Codio did that for me in CS 340. I had to change a settings file to turn on logins, restart MongoDB, and create the users before anything would connect.</p>
+<p class="dl"><a href="narratives/Databases_Narrative_-_Jared_Reiman.docx">Download the narrative (Word)</a></p>
+
+</main>
+<footer><div class="wrap">Jared Reiman &middot; Southern New Hampshire University &middot; CS 499 Computer Science Capstone</div></footer>
+</body>
+</html>
